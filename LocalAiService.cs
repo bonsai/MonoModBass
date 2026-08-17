@@ -21,7 +21,7 @@ public sealed class LocalAiService
     }
     public async Task<IReadOnlyList<ChordCandidate>?> TryGenerateAsync(int seed, CancellationToken cancellationToken = default)
     {
-        var request = new { model = "local", temperature = 0.9, messages = new[] { new { role = "user", content = $"Generate three dark techno bass chord progressions in A natural minor. Return only JSON: {{\"progressions\":[[\"Am\",\"F\",\"C\",\"G\"],[...],[...]]}}. Seed: {seed}" } } };
+        var request = new { model = "local", temperature = 0.9, messages = new[] { new { role = "user", content = $"Generate three emotional jazz-citypop bass chord progressions. Japanese city pop with jazz harmony: use maj7, m9, m7b5, 13, 7sus4, 6, chromatic passing chords, and keep each progression unfolding for 8 bars without resolving too early. Return only JSON: {{\"progressions\":[[\"Am9\",\"Dm9\",\"G13\",\"Cmaj7\",\"Fmaj7\",\"Bm7b5\",\"E7\",\"Am9\"],[...],[...]]}}. Seed: {seed}" } } };
         try
         {
             using var response = await _http.PostAsJsonAsync($"{_baseUrl.TrimEnd('/')}/chat/completions", request, cancellationToken);
